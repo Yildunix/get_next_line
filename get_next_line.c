@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: endyildi <endyildi@mulhouse42.fr>          +#+  +:+       +#+        */
+/*   By: endyildi <endyildi@student.42mulhouse.f    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 22:03:23 by endyildi          #+#    #+#             */
-/*   Updated: 2026/11/27 01:37:56 by endyildi         ###   ########.fr       */
+/*   Updated: 2026/11/28 16:55:54 by endyildi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,38 +14,38 @@
 
 static char	*read_and_join(int fd, char *stash)
 {
-    char *buff;
-    int n;
+	char	*buff;
+	int		n;
 
-    buff = malloc((BUFFER_SIZE + 1) * sizeof(char));
+	buff = malloc((BUFFER_SIZE + 1) * sizeof(char));
 	if (!buff)
-    	return (free(stash), NULL);
-    while (!ft_strchr(stash, '\n'))
-    {
-        n = read(fd, buff, BUFFER_SIZE);
-        if (n < 0)
-        {
-            free(buff);
-            free(stash);
-            return (NULL);
-        }
-        if (n == 0)
-            break;
-        buff[n] = '\0';
-        stash = ft_strjoin(stash, buff);
-        if (!stash)
-	        break ;
-    }
-    free(buff);
-    return (stash);
+		return (free(stash), NULL);
+	while (!ft_strchr(stash, '\n'))
+	{
+		n = read(fd, buff, BUFFER_SIZE);
+		if (n < 0)
+		{
+			free(buff);
+			free(stash);
+			return (NULL);
+		}
+		if (n == 0)
+			break ;
+		buff[n] = '\0';
+		stash = ft_strjoin(stash, buff);
+		if (!stash)
+			break ;
+	}
+	free(buff);
+	return (stash);
 }
 
 static char	*cut_line(char **stash)
 {
-    char *start;
-	char *line;
-	size_t  len;
-	char *keep;
+	char	*start;
+	char	*line;
+	size_t	len;
+	char	*keep;
 
 	start = ft_strchr(*stash, '\n');
 	if (start)
@@ -68,9 +68,9 @@ static char	*cut_line(char **stash)
 	return (line);
 }
 
-char *get_next_line(int fd)
+char	*get_next_line(int fd)
 {
-	static char *stash;
+	static char	*stash;
 
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);

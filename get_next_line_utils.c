@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line_utils.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: endyildi <endyildi@mulhouse42.fr>          +#+  +:+       +#+        */
+/*   By: endyildi <endyildi@student.42mulhouse.f    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 22:05:55 by endyildi          #+#    #+#             */
-/*   Updated: 2026/11/27 01:09:20 by endyildi         ###   ########.fr       */
+/*   Updated: 2026/11/28 16:57:58 by endyildi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 size_t	ft_strlen(const char *str)
 {
 	int	i;
-	
+
 	if (!str)
 		return (0);
 	i = 0;
@@ -65,7 +65,7 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 	return (str);
 }
 
-char	*ft_strjoin( char *s1, char const *s2)
+char	*ft_strjoin(char *s1, char const *s2)
 {
 	char	*s;
 	size_t	i;
